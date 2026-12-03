@@ -36,9 +36,11 @@
 
   (async function start() {
     var f = document.getElementById('gf'), p = document.getElementById('gp'), m = document.getElementById('gm');
-    if (!window.crypto || !crypto.subtle) { m.textContent = '這個瀏覽器無法開啟，請改用 Chrome、Safari 或 Edge 的最新版本。'; return; }
+    function ask() { var l = document.getElementById('gl'); if (l) l.remove(); f.style.display = ''; p.focus(); }
+    if (!window.crypto || !crypto.subtle) { ask(); m.textContent = '這個瀏覽器無法開啟，請改用 Chrome、Safari 或 Edge 的最新版本。'; return; }
     var saved = await currentKey().catch(function () { return null; });
-    if (saved) { try { show(await open(saved)); return; } catch (x) { store(LS, null); } }
+    if (saved) { try { show(await open(saved)); return; } catch (x) { store(LS, null); mem = null; } }
+    ask();
     f.addEventListener('submit', async function (e) {
       e.preventDefault(); if (!p.value) return;
       m.textContent = ''; var bt = f.querySelector('button'); bt.disabled = true; bt.textContent = '確認中…';
@@ -47,6 +49,5 @@
         var s = toB64(raw); store(LS, s); mem = s; show(html);
       } catch (x) { m.textContent = '密碼不對，請再試一次。'; bt.disabled = false; bt.textContent = '進入'; p.select(); }
     });
-    p.focus();
   })();
 })();
