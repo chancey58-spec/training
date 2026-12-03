@@ -15,22 +15,8 @@
   async function decrypt(key, u8) { return crypto.subtle.decrypt({ name: 'AES-GCM', iv: u8.slice(0, 12) }, key, u8.slice(12)); }
   async function currentKey() { var s = mem || load(LS); return s ? importKey(b64(s)) : null; }
 
-  function bindPdf() {
-    document.addEventListener('click', async function (e) {
-      var a = e.target.closest && e.target.closest('a[data-pdf]'); if (!a) return;
-      e.preventDefault();
-      var w = window.open('', '_blank');
-      if (w) { try { w.document.write('<meta charset="utf-8"><meta name="viewport" content="width=device-width"><p style="font:18px sans-serif;padding:24px">檔案開啟中，請稍候…</p>'); } catch (x) {} }
-      try {
-        var key = await currentKey();
-        var buf = await decrypt(key, await getBlob(a.getAttribute('href')));
-        var url = URL.createObjectURL(new Blob([buf], { type: 'application/pdf' }));
-        if (w) w.location.href = url;
-        else { var d = document.createElement('a'); d.href = url; d.download = a.dataset.pdf; document.body.appendChild(d); d.click(); d.remove(); }
-      } catch (x) { if (w) w.close(); alert('檔案打不開，請重新整理頁面再試一次。'); }
-    });
-  }
-  function show(html) { document.open(); document.write(html); document.close(); bindPdf(); }
+  // PDF 由 _g/pdf.html 解開（手機 Safari 也能開）
+  function show(html) { document.open(); document.write(html); document.close(); }
 
   async function open(key) { return te.decode(await decrypt(key, await getBlob(G.blob))); }
 
