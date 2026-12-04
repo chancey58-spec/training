@@ -1,6 +1,6 @@
 // 通關密碼：在瀏覽器裡用密碼解開本頁與 PDF。密碼正確後記在這台裝置，換頁不必再輸入。
 (function () {
-  var G = window.GATE, LS = 'trainingGateKey', te = new TextDecoder();
+  var G = window.GATE, LS = G.ls || 'trainingGateKey', te = new TextDecoder();
   var b64 = function (s) { return Uint8Array.from(atob(s), function (c) { return c.charCodeAt(0); }); };
   var toB64 = function (u) { var s = ''; u = new Uint8Array(u); for (var i = 0; i < u.length; i++) s += String.fromCharCode(u[i]); return btoa(s); };
   function store(k, v) { try { if (v == null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) {} }
