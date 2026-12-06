@@ -11,7 +11,15 @@
     var base = await crypto.subtle.importKey('raw', new TextEncoder().encode(pw), 'PBKDF2', false, ['deriveBits']);
     return crypto.subtle.deriveBits({ name: 'PBKDF2', salt: b64(G.salt), iterations: G.iter, hash: 'SHA-256' }, base, 256);
   }
-  async function getBlob(url) { var r = await fetch(url, { cache: 'no-cache' }); if (!r.ok) throw new Error('fetch'); return new Uint8Array(await r.arrayBuffer()); }
+  // 取不到加密檔（多半是瀏覽器還留著舊版頁面、指向已更新的檔案）：標成 fetch 錯誤，不當成密碼錯
+  async function getBlob(url) { var r = await fetch(url, { cache: 'no-cache' }); if (!r.ok) { var e = new Error('fetch'); e.fetch = true; throw e; } return new Uint8Array(await r.arrayBuffer()); }
+  // 舊頁面：強制重抓這一頁再重新載入（每頁只試一次，避免無限重整）
+  async function refresh() {
+    var k = 'trainingGateRetry:' + location.pathname;
+    try { if (sessionStorage.getItem(k)) return false; sessionStorage.setItem(k, '1'); } catch (e) { return false; }
+    try { await fetch(location.href, { cache: 'reload' }); } catch (e) {}
+    location.reload(); return true;
+  }
   async function decrypt(key, u8) { return crypto.subtle.decrypt({ name: 'AES-GCM', iv: u8.slice(0, 12) }, key, u8.slice(12)); }
   async function currentKey() { var s = mem || load(LS); return s ? importKey(b64(s)) : null; }
 
@@ -25,15 +33,22 @@
     function ask() { var l = document.getElementById('gl'); if (l) l.remove(); f.style.display = ''; p.focus(); }
     if (!window.crypto || !crypto.subtle) { ask(); m.textContent = '這個瀏覽器無法開啟，請改用 Chrome、Safari 或 Edge 的最新版本。'; return; }
     var saved = await currentKey().catch(function () { return null; });
-    if (saved) { try { show(await open(saved)); return; } catch (x) { store(LS, null); mem = null; } }
+    if (saved) {
+      try { var h0 = await open(saved); try { sessionStorage.removeItem('trainingGateRetry:' + location.pathname); } catch (e) {} show(h0); return; }
+      catch (x) { if (x && x.fetch) { if (await refresh()) return; ask(); m.textContent = '網頁剛更新，請重新整理一次（密碼不用再輸入）。'; return; } store(LS, null); mem = null; }
+    }
     ask();
     f.addEventListener('submit', async function (e) {
       e.preventDefault(); if (!p.value) return;
       m.textContent = ''; var bt = f.querySelector('button'); bt.disabled = true; bt.textContent = '確認中…';
+      var raw = null, key, html;
       try {
-        var raw = await derive(p.value.trim()), key = await importKey(raw), html = await open(key);
+        raw = await derive(p.value.trim()), key = await importKey(raw), html = await open(key);
         var s = toB64(raw); store(LS, s); mem = s; show(html);
-      } catch (x) { m.textContent = '密碼不對，請再試一次。'; bt.disabled = false; bt.textContent = '進入'; p.select(); }
+      } catch (x) {
+        if (x && x.fetch) { if (raw) store(LS, toB64(raw)); if (await refresh()) return; m.textContent = '網頁剛更新，請重新整理一次。'; }
+        else m.textContent = '密碼不對，請再試一次。';
+        bt.disabled = false; bt.textContent = '進入'; p.select(); }
     });
   })();
 })();
