@@ -371,6 +371,50 @@ const FEEDBACK_FORM_URL = "mailto:chancey5818@gmail.com?subject=【課程評鑑�
   源頭：https://chancey58-spec.github.io/training/guide.html
   授權：CC BY-NC-SA 4.0｜Fingerprint: CHANCEY-EDU-EVAL-2026-ORIGINAL
 -->
+<!-- 複製信箱按鈕：點了寄信卻打開沒登入的 Outlook 時，可改用複製信箱貼到 Gmail -->
+<style id="cpm-style">
+.cpm-btn{display:inline-flex;align-items:center;gap:4px;margin:2px 0 2px 6px;padding:1px 10px;font:inherit;font-size:.85em;line-height:1.7;border:1px solid currentColor;border-radius:999px;background:transparent;color:inherit;cursor:pointer;vertical-align:middle;opacity:.85;white-space:nowrap}
+.cpm-btn:hover,.cpm-btn:focus-visible{opacity:1}
+.cpm-toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:2147483001;background:rgba(30,40,35,.94);color:#fff;font:600 15px/1.5 "Microsoft JhengHei","Noto Sans TC","PingFang TC",sans-serif;padding:10px 18px;border-radius:12px;box-shadow:0 6px 20px rgba(0,0,0,.25);transition:opacity .3s;pointer-events:none}
+.cpm-toast.cpm-out{opacity:0}
+@media print{.cpm-btn,.cpm-toast{display:none!important}}
+</style>
+<script id="cpm-script">
+(function(){
+  var ADDR='chancey5818@gmail.com';
+  function toast(msg){
+    var d=document.createElement('div');d.className='cpm-toast';d.setAttribute('role','status');d.textContent=msg;
+    document.body.appendChild(d);
+    setTimeout(function(){d.classList.add('cpm-out')},2200);setTimeout(function(){d.remove()},2600);
+  }
+  function legacy(t){
+    var w=document.createElement('div');w.className='allow-copy';w.style.cssText='position:fixed;left:-9999px;top:0';
+    var a=document.createElement('textarea');a.value=t;a.setAttribute('readonly','');w.appendChild(a);document.body.appendChild(w);
+    a.focus();a.select();a.setSelectionRange(0,t.length);
+    var ok=false;try{ok=document.execCommand('copy')}catch(e){}
+    w.remove();return ok;
+  }
+  function done(ok){
+    if(ok)toast('已複製信箱：'+ADDR+'，可貼到 Gmail 寄信');
+    else window.prompt('請複製這個信箱：',ADDR);
+  }
+  function copy(){
+    if(navigator.clipboard&&window.isSecureContext){
+      navigator.clipboard.writeText(ADDR).then(function(){done(true)},function(){done(legacy(ADDR))});
+    }else done(legacy(ADDR));
+  }
+  var links=document.querySelectorAll('a[href^="mailto:'+ADDR+'"]');
+  for(var i=0;i<links.length;i++){
+    var a=links[i],n=a.nextElementSibling;
+    if(n&&n.classList.contains('cpm-btn'))continue;
+    var b=document.createElement('button');b.type='button';b.className='cpm-btn allow-copy';
+    b.textContent='📋 複製信箱';b.title='複製 '+ADDR+'，貼到 Gmail 或其他信箱寄信';
+    b.setAttribute('aria-label','複製信箱 '+ADDR);
+    b.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();copy()});
+    a.insertAdjacentElement('afterend',b);
+  }
+})();
+</script>
 <!-- 列印頁尾版權署名（螢幕不顯示，只在列印時出現於頁面最底部） -->
 <style id="chancey-print-sig-style">#chanceyPrintSig{display:none}@media print{html body div#chanceyPrintSig.chancey-print-sig{display:block!important;clear:both;margin:6pt 0 0;padding:3pt 0 0;border-top:.5pt solid #ddd;color:#999!important;background:none!important;font:8pt/1.5 "Microsoft JhengHei","Noto Sans TC","PingFang TC",sans-serif;text-align:center;break-inside:avoid;page-break-inside:avoid;position:static;opacity:1;transform:none;visibility:visible}}</style>
 <div id="chanceyPrintSig" class="chancey-print-sig" aria-hidden="true">原創設計：陳靜姿校長（https://chancey58-spec.github.io/）｜免費教育公益資源（CC BY-NC-SA 4.0 授權，歡迎教育公益使用，禁止商業販售與去名轉載）｜聯絡交流：chancey5818@gmail.com</div>
