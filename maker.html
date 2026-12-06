@@ -24,7 +24,14 @@
 <meta property="og:title" content="創課教育實戰案例：小小創客自動澆水器——實作歷程與除錯能力的規準設計">
 <meta property="og:description" content="校訂課程評鑑實戰案例（創課教育）：小小創客自動澆水器。作品會動就好？除錯的過程誰看見了？從常見評鑑痛點、改進前後對照，到三步驟評量規準與學生學習證據範例。陳靜姿校長原創。">
 <meta property="og:url" content="https://chancey58-spec.github.io/training/maker.html">
-<meta name="twitter:card" content="summary">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="https://chancey58-spec.github.io/training/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="校訂課程評鑑實戰網｜評課程、不評老師，讓證據說話">
+<link rel="icon" type="image/png" sizes="32x32" href="https://chancey58-spec.github.io/training/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="https://chancey58-spec.github.io/training/icon-192.png">
+<link rel="apple-touch-icon" href="https://chancey58-spec.github.io/training/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700&display=swap">
@@ -47,7 +54,6 @@
 html{scroll-behavior:smooth}
 html,body{margin:0}
 body{font-family:var(--sans);color:var(--ink);background:var(--ivory);line-height:1.75;font-size:17px;
-  -webkit-user-select:none;user-select:none;
   padding:0 env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
 input,textarea,select,.allow-copy,.allow-copy *{-webkit-user-select:text;user-select:text}
 a{color:var(--blue)}
@@ -240,46 +246,7 @@ footer p{margin:4px 0}
  </div>
 </footer>
 <script>
-/* © 陳靜姿校長原創教育資源｜CC BY-NC-SA 4.0｜CHANCEY-EDU-EVAL-2026-ORIGINAL
-   防整頁隨意複製：攔截右鍵選單與 Ctrl+A／Ctrl+C／Ctrl+U，輸入框與 .allow-copy 區塊不受限 */
-(function(){
-  var MSG='© 陳靜姿校長原創教育資源（CC BY-NC-SA 4.0）｜歡迎學校公益採用，請勿整頁複製或商業轉載';
-  var t, timer;
-  function toast(){
-    if(!t){t=document.createElement('div');t.className='toast';t.setAttribute('role','status');t.setAttribute('aria-live','polite');document.body.appendChild(t);}
-    t.textContent=MSG; t.classList.add('show');
-    clearTimeout(timer); timer=setTimeout(function(){t.classList.remove('show');},3200);
-  }
-  function editable(el){
-    return el && el.closest && el.closest('input,textarea,select,[contenteditable="true"]');
-  }
-  function inAllow(node){
-    if(!node) return false;
-    var el=node.nodeType===1?node:node.parentElement;
-    return !!(el && el.closest && el.closest('.allow-copy'));
-  }
-  function selectionAllowed(){
-    var s=window.getSelection&&window.getSelection();
-    if(!s||s.isCollapsed) return false;
-    return inAllow(s.anchorNode)&&inAllow(s.focusNode);
-  }
-  document.addEventListener('contextmenu',function(e){
-    if(editable(e.target)||inAllow(e.target)) return;
-    e.preventDefault(); toast();
-  });
-  document.addEventListener('keydown',function(e){
-    if(!(e.ctrlKey||e.metaKey)) return;
-    var k=(e.key||'').toLowerCase();
-    if(k!=='a'&&k!=='c'&&k!=='u') return;
-    if(editable(e.target)) return;
-    if(k==='c'&&selectionAllowed()) return;
-    e.preventDefault(); toast();
-  });
-  document.addEventListener('copy',function(e){
-    if(editable(e.target)||selectionAllowed()) return;
-    e.preventDefault(); toast();
-  });
-})();
+/* © 陳靜姿校長原創教育資源｜CC BY-NC-SA 4.0｜CHANCEY-EDU-EVAL-2026-ORIGINAL */
 </script>
 <!--
   [數位指紋 END] 本頁為陳靜姿校長原創教育資源
@@ -328,6 +295,36 @@ footer p{margin:4px 0}
     b.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();copy()});
     a.insertAdjacentElement('afterend',b);
   }
+})();
+</script>
+<script id="cpa-script">
+/* 複製自動附出處（© 陳靜姿校長原創，CC BY-NC-SA 4.0）
+   本頁文字可以自由選取與複製；一次複製超過 20 個字時，貼上的內容最後會自動附上出處與網址。
+   輸入框、文字框，以及「一鍵複製」「複製信箱」「複製全部成績」等按鈕複製的內容都不受影響。 */
+(function(){
+  var PAGE='創課教育｜小小創客自動澆水器——實作歷程與除錯能力的規準設計｜校訂課程評鑑實戰網', MIN=20;
+  function inField(n){
+    if(n&&n.nodeType!==1)n=n.parentElement;
+    return !!(n&&n.closest&&n.closest('input,textarea,select,[contenteditable]:not([contenteditable="false"])'));
+  }
+  function esc(t){return t.replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+  document.addEventListener('copy',function(e){
+    try{
+      var a=document.activeElement;
+      if(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))return;
+      var s=window.getSelection&&window.getSelection();
+      if(!s||s.isCollapsed||!s.rangeCount||inField(s.anchorNode)||inField(s.focusNode))return;
+      var text=s.toString();
+      if(text.replace(/\s/g,'').length<MIN||!e.clipboardData)return;
+      var url=location.href.split('#')[0];
+      var src='— 出處：陳靜姿校長《'+PAGE+'》'+url+'（CC BY-NC-SA 4.0）';
+      var box=document.createElement('div');
+      for(var i=0;i<s.rangeCount;i++)box.appendChild(s.getRangeAt(i).cloneContents());
+      e.clipboardData.setData('text/plain',text+'\n\n'+src);
+      e.clipboardData.setData('text/html',box.innerHTML+'<p>'+esc(src)+'</p>');
+      e.preventDefault();
+    }catch(err){}
+  });
 })();
 </script>
 <!-- 列印頁尾版權署名（螢幕不顯示，只在列印時出現於頁面最底部） -->
