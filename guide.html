@@ -1,0 +1,375 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<!--
+  ================= 原始碼數位指紋 Source Fingerprint =================
+  原創設計者：陳靜姿校長
+  官方源頭網址：https://chancey58-spec.github.io/training/guide.html
+  授權條款：CC BY-NC-SA 4.0（姓名標示－非商業性－相同方式分享）
+  唯一數位指紋代碼：CHANCEY-EDU-EVAL-2026-ORIGINAL
+  ===================================================================
+-->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>校訂課程評鑑實戰網｜評課程、不評老師，讓證據說話｜陳靜姿校長</title>
+<meta name="description" content="校訂課程評鑑不再只是寫報告：用課程評鑑五步走、用尺改課程（Rubrics 規準校準）與 SEL 成效檢核，搭配在地、閱讀、國際、食農、創課、生活美學六大領域實戰案例。陳靜姿校長原創，免費公益採用。">
+<meta name="author" content="陳靜姿校長">
+<meta name="copyright" content="© 陳靜姿校長｜CC BY-NC-SA 4.0｜CHANCEY-EDU-EVAL-2026-ORIGINAL">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://chancey58-spec.github.io/training/guide.html">
+<meta name="theme-color" content="#1E3A8A">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:site_name" content="校訂課程評鑑實戰網｜陳靜姿校長">
+<meta property="og:title" content="校訂課程評鑑實戰網｜評課程、不評老師，讓證據說話">
+<meta property="og:description" content="校訂課程評鑑不再只是寫報告：用課程評鑑五步走、用尺改課程（Rubrics 規準校準）與 SEL 成效檢核，搭配在地、閱讀、國際、食農、創課、生活美學六大領域實戰案例。陳靜姿校長原創，免費公益採用。">
+<meta property="og:url" content="https://chancey58-spec.github.io/training/guide.html">
+<meta name="twitter:card" content="summary">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700&display=swap">
+<style>
+/* ---------------------------------------------------------------
+   原始碼數位指紋｜原創設計者：陳靜姿校長
+   官方源頭：https://chancey58-spec.github.io/training/guide.html
+   授權：CC BY-NC-SA 4.0｜指紋代碼：CHANCEY-EDU-EVAL-2026-ORIGINAL
+   --------------------------------------------------------------- */
+:root{
+  --blue:#1E3A8A; --blue-dk:#172C6B; --blue-soft:#E6ECF8;
+  --sage:#1B4332; --sage-mid:#2D6A4F; --sage-soft:#E3EEE7;
+  --ivory:#FAF8F5; --paper:#FFFFFF; --ink:#1F2933; --muted:#5B6570; --line:#E4DED4;
+  --gold:#B7791F; --gold-soft:#FBF1DE; --red-soft:#FBEAEA; --red:#9B2C2C;
+  --serif:"Noto Serif TC","Songti TC","PMingLiU",serif;
+  --sans:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+html,body{margin:0}
+body{font-family:var(--sans);color:var(--ink);background:var(--ivory);line-height:1.75;font-size:17px;
+  -webkit-user-select:none;user-select:none;
+  padding:0 env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+input,textarea,select,.allow-copy,.allow-copy *{-webkit-user-select:text;user-select:text}
+a{color:var(--blue)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+h1,h2,h3{font-family:var(--serif);line-height:1.35;color:var(--blue-dk)}
+h2{font-size:clamp(1.5rem,3vw,2rem);margin:0 0 8px}
+h3{font-size:1.2rem;margin:0 0 6px}
+.eyebrow{font-size:.9rem;font-weight:700;letter-spacing:.12em;color:var(--sage-mid);margin:0 0 6px}
+.sec{padding:64px 0}
+.sec-head{text-align:center;max-width:760px;margin:0 auto 36px}
+.sec-head p{color:var(--muted);margin:0}
+/* 頂部導覽 */
+.topbar{position:sticky;top:0;z-index:20;background:rgba(250,248,245,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top)}
+.topbar > .wrap{display:flex;align-items:center;gap:14px;flex-wrap:wrap;min-height:56px;padding-top:6px;padding-bottom:6px}
+.brand{font-family:var(--serif);font-weight:700;color:var(--blue-dk);text-decoration:none;font-size:1.05rem;margin-right:auto}
+.toplinks{display:flex;gap:8px;flex-wrap:wrap}
+.toplinks a{font-size:.92rem;text-decoration:none;color:var(--sage);background:var(--sage-soft);padding:6px 12px;border-radius:999px;white-space:nowrap}
+.toplinks a:hover{background:#d3e5da}
+@media (max-width:620px){.topbar{position:static}.toplinks a{font-size:.85rem;padding:5px 10px}}
+.subnav{border-top:1px solid var(--line);background:var(--paper)}
+.subnav .wrap{display:flex;flex-wrap:nowrap;gap:6px;overflow-x:auto;padding-top:8px;padding-bottom:8px}
+.subnav a{flex:none;font-size:.9rem;text-decoration:none;color:var(--muted);padding:5px 12px;border-radius:8px;white-space:nowrap}
+.subnav a:hover{background:var(--blue-soft);color:var(--blue)}
+.subnav a.on{background:var(--blue);color:#fff;font-weight:700}
+/* Hero */
+.hero{background:linear-gradient(135deg,var(--blue) 0%,#24457F 55%,var(--sage) 100%);color:#fff;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-120px;top:-120px;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.14),transparent 70%)}
+.hero .wrap{padding-top:72px;padding-bottom:76px;position:relative;z-index:1}
+.hero h1{color:#fff;font-size:clamp(1.9rem,4.6vw,3.1rem);margin:0 0 18px;max-width:900px;letter-spacing:.02em}
+.hero h1 .dash{display:block;font-size:.62em;color:#F6E7C1;margin-top:10px}
+.hero p.lede{font-size:1.1rem;max-width:760px;color:#E8EEF8;margin:0 0 28px}
+.hero .eyebrow{color:#BFE3CF}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:6px;min-height:48px;padding:10px 22px;border-radius:12px;font-weight:700;text-decoration:none;font-size:1rem;transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(0,0,0,.18)}
+.btn-gold{background:#F6E7C1;color:var(--blue-dk)}
+.btn-ghost{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.7)}
+.btn-blue{background:var(--blue);color:#fff}
+.btn-sage{background:var(--sage);color:#fff}
+/* 卡片 */
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+@media (max-width:900px){.grid3{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:620px){.grid3{grid-template-columns:1fr}}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:26px 24px;box-shadow:0 2px 6px rgba(30,40,60,.05);transition:transform .25s,box-shadow .25s}
+.card:hover{transform:translateY(-6px);box-shadow:0 16px 32px rgba(30,58,138,.14)}
+.step .num{display:inline-flex;width:44px;height:44px;border-radius:50%;align-items:center;justify-content:center;font-family:var(--serif);font-weight:700;font-size:1.3rem;color:#fff;background:var(--blue);margin-bottom:12px}
+.step:nth-child(2) .num{background:var(--sage-mid)}
+.step:nth-child(3) .num{background:var(--gold)}
+.step .en{font-size:.85rem;color:var(--muted);margin:-4px 0 8px}
+.step p{margin:0;color:var(--muted)}
+a.dom{display:flex;flex-direction:column;gap:6px;text-decoration:none;color:inherit}
+.dom .ic{font-size:2.3rem;line-height:1}
+.dom .tag{align-self:flex-start;font-size:.82rem;font-weight:700;color:var(--sage);background:var(--sage-soft);border-radius:999px;padding:2px 10px}
+.dom h3{margin:4px 0 0}
+.dom .q{color:var(--blue);font-weight:700;margin:0}
+.dom .d{color:var(--muted);font-size:.95rem;margin:0}
+.dom .go{margin-top:auto;padding-top:8px;font-weight:700;color:var(--sage-mid);font-size:.95rem}
+.alt{background:var(--paper);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+/* 共好牆 */
+.wall{background:linear-gradient(180deg,var(--sage-soft),var(--ivory))}
+.seed{position:relative}
+.seed .demo{position:absolute;top:14px;right:14px;font-size:.75rem;color:var(--gold);background:var(--gold-soft);border-radius:6px;padding:1px 8px}
+.seed .who{font-weight:700;color:var(--sage);margin:0 0 8px}
+.seed blockquote{margin:0;font-family:var(--serif);color:var(--ink)}
+.seed .meta{margin:12px 0 0;font-size:.88rem;color:var(--muted)}
+.note{text-align:center;color:var(--muted);font-size:.92rem;margin:20px 0 0}
+.cta{margin-top:36px;background:var(--blue);color:#fff;border-radius:22px;padding:34px 30px;display:grid;grid-template-columns:1.4fr 1fr;gap:24px;align-items:center}
+.cta h3{color:#fff;font-size:1.4rem}
+.cta ul{margin:8px 0 0;padding-left:1.2em;color:#E1E8F6}
+.cta .btns{justify-content:flex-end}
+@media (max-width:760px){.cta{grid-template-columns:1fr}.cta .btns{justify-content:flex-start}}
+/* 案例頁 */
+.pain{display:grid;gap:14px}
+.pain li{list-style:none;background:var(--paper);border:1px solid var(--line);border-left:5px solid var(--red);border-radius:12px;padding:14px 18px}
+.pain{padding:0;margin:0}
+.vs{display:grid;grid-template-columns:150px 1fr 1fr;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--paper)}
+.vs > div{padding:14px 16px;border-top:1px solid var(--line)}
+.vs .h{border-top:0;font-weight:700;font-family:var(--serif)}
+.vs .h.b{background:var(--red-soft);color:var(--red)}
+.vs .h.a{background:var(--sage-soft);color:var(--sage)}
+.vs .k{font-weight:700;color:var(--blue-dk);background:var(--blue-soft)}
+.vs .bf{color:var(--muted)}
+.vs .af{color:var(--ink)}
+.vs .bf::before{content:"✕ ";color:var(--red);font-weight:700}
+.vs .af::before{content:"✓ ";color:var(--sage-mid);font-weight:700}
+@media (max-width:720px){.vs{grid-template-columns:1fr 1fr}.vs .k{grid-column:1/-1}.vs .h.k0{display:none}}
+.rstep{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:26px 24px;margin-bottom:22px}
+.rstep .num{display:inline-flex;width:40px;height:40px;border-radius:50%;align-items:center;justify-content:center;font-weight:700;color:#fff;background:var(--blue);margin-right:10px;font-family:var(--serif)}
+.rstep h3{display:flex;align-items:center;font-size:1.25rem;margin-bottom:12px}
+.rstep p{margin:0 0 10px}
+.tblw{overflow-x:auto}
+table.rb{width:100%;border-collapse:collapse;min-width:640px;font-size:.96rem}
+table.rb th,table.rb td{border:1px solid var(--line);padding:10px 12px;vertical-align:top;text-align:left}
+table.rb thead th{background:var(--blue);color:#fff;font-weight:700}
+table.rb tbody th{background:var(--blue-soft);color:var(--blue-dk);width:16%}
+.copyable{position:relative;border:1px dashed var(--sage-mid);border-radius:12px;padding:14px;background:#FCFEFC}
+.copyable .lbl{display:inline-block;font-size:.8rem;color:var(--sage);background:var(--sage-soft);border-radius:6px;padding:1px 8px;margin-bottom:8px}
+.ev{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:6px}
+@media (max-width:760px){.ev{grid-template-columns:1fr}}
+.ev div{background:var(--gold-soft);border-radius:12px;padding:14px 16px}
+.ev b{display:block;color:var(--gold);font-size:.9rem;margin-bottom:4px}
+.ev q{font-family:var(--serif);quotes:"「" "」"}
+.sel{background:var(--sage);color:#fff;border-radius:18px;padding:24px 26px}
+.sel h3{color:#fff}
+.sel p{margin:0;color:#E3EEE7}
+.pager{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:34px}
+/* 姊妹站推薦 */
+.promo{background:linear-gradient(120deg,#EAF6EC,#E7F0FB);border:1px solid #CFE2D6;border-radius:22px;padding:28px 30px;display:flex;gap:22px;align-items:center;flex-wrap:wrap;margin:0 auto 40px}
+.promo .ic{font-size:2.8rem}
+.promo .tx{flex:1;min-width:240px}
+.promo h3{margin:0 0 4px}
+.promo p{margin:0;color:var(--muted)}
+/* 頁尾 */
+footer{background:var(--blue-dk);color:#D7DEEE;padding:28px 0 calc(28px + env(safe-area-inset-bottom));font-size:.93rem}
+footer a{color:#F6E7C1}
+footer p{margin:4px 0}
+/* 提示吐司 */
+.toast{position:fixed;right:20px;bottom:calc(20px + env(safe-area-inset-bottom));max-width:min(420px,calc(100vw - 40px));background:rgba(23,44,107,.96);color:#fff;padding:14px 18px;border-radius:14px;box-shadow:0 12px 30px rgba(0,0,0,.25);font-size:.93rem;line-height:1.6;opacity:0;transform:translateY(16px);transition:opacity .3s,transform .3s;pointer-events:none;z-index:99;border-left:4px solid #F6E7C1}
+.toast.show{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.card,.btn,.toast{transition:none}.card:hover,.btn:hover{transform:none}}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+
+</style>
+</head>
+<body>
+<header class="topbar">
+ <div class="wrap">
+  <a class="brand" href="guide.html">校訂課程評鑑實戰網</a>
+  <nav class="toplinks" aria-label="站群切換">
+   <a href="https://chancey58-spec.github.io/">🏠 陳靜姿校長個人研究總站</a>
+   <a href="https://chancey58-spec.github.io/money-garden/">🌱 姊妹站：《金錢的秘密基地》理財網</a>
+  </nav>
+ </div>
+</header>
+<main>
+<section class="hero">
+ <div class="wrap">
+  <p class="eyebrow">AI × SEL 校訂課程評鑑實戰</p>
+  <h1>校訂課程評鑑不再只是寫報告<span class="dash">——評課程、不評老師，讓證據說話</span></h1>
+  <p class="lede">用「課程評鑑五步走」學習單把評鑑拆成老師做得到的步驟，用「用尺改課程」把規準校準成全校共同的語言，再以 SEL 社會情緒學習檢核課程成效。六大領域真實情境案例，帶你看見改進前後的差別。</p>
+  <div class="btns">
+   <a class="btn btn-gold" href="#domains">👇 瀏覽六大領域實戰案例</a>
+   <a class="btn btn-ghost" href="index.html">🔑 研習現場學員密碼入口</a>
+  </div>
+ </div>
+</section>
+
+<section class="sec" aria-labelledby="h-method">
+ <div class="wrap">
+  <div class="sec-head"><p class="eyebrow">方法論</p><h2 id="h-method">三個步驟，讓評鑑回到課程本身</h2>
+   <p>評鑑的對象是課程設計是否有效，不是老師的表現好壞。證據來自學生的學習，改進落在下一輪課程。</p></div>
+  <div class="grid3">
+   <article class="card step"><span class="num">①</span><h3>用尺改課程</h3><p class="en">Rubrics 規準校準</p>
+    <p>學年老師拿同一份學生作品，各自用規準評分再對照差異。把「好」說清楚，規準就成了全校共通的尺，也成了改課程的依據。</p></article>
+   <article class="card step"><span class="num">②</span><h3>課程評鑑五步走</h3><p class="en">讓學習證據說話</p>
+    <p>從對準目標、設計任務、蒐集證據、AI 協助覆核到回饋修正，五個步驟各有學習單，課發會照著做就能產出有證據的評鑑結果。</p></article>
+   <article class="card step"><span class="num">③</span><h3>SEL 社會情緒融入成效檢核</h3><p class="en">Social-Emotional Learning</p>
+    <p>自我覺察、自我管理、社會覺察、人際技巧、負責任的決定。把 SEL 寫進規準向度，課程成效不只看知識技能，也看見孩子的成長。</p></article>
+  </div>
+ </div>
+</section>
+
+<section class="sec alt" id="domains" aria-labelledby="h-domains">
+ <div class="wrap">
+  <div class="sec-head"><p class="eyebrow">六大領域實戰案例</p><h2 id="h-domains">從一個教學痛點開始</h2>
+   <p>每個案例都有常見評鑑痛點、改進前後對照，以及三步驟評量規準與學生學習證據範例。</p></div>
+  <div class="grid3">
+   <a class="card dom" href="local.html">
+    <span class="ic" aria-hidden="true">🏘️</span>
+    <span class="tag">在地課程</span>
+    <h3>家鄉小導覽員</h3>
+    <p class="q">「學生背得出十個地名，就代表他會介紹家鄉嗎？」</p>
+    <p class="d">從背誦地名到真實導覽的能力評量</p>
+    <span class="go">看改進前後與規準 →</span>
+   </a>
+   <a class="card dom" href="reading.html">
+    <span class="ic" aria-hidden="true">📚</span>
+    <span class="tag">閱讀教育</span>
+    <h3>閱讀護照共讀</h3>
+    <p class="q">「讀了五十本書，孩子的思考有變深嗎？」</p>
+    <p class="d">從閱讀數量到深層思考的質性證據</p>
+    <span class="go">看改進前後與規準 →</span>
+   </a>
+   <a class="card dom" href="international.html">
+    <span class="ic" aria-hidden="true">🌏</span>
+    <span class="tag">國際教育</span>
+    <h3>世界好朋友視訊交流</h3>
+    <p class="q">「視訊時學生只會說 Hello，算不算跨文化溝通？」</p>
+    <p class="d">跨文化溝通與任務表現規準</p>
+    <span class="go">看改進前後與規準 →</span>
+   </a>
+   <a class="card dom" href="farming.html">
+    <span class="ic" aria-hidden="true">🌾</span>
+    <span class="tag">食農教育</span>
+    <h3>校園小稻田</h3>
+    <p class="q">「插秧、收割都很熱鬧，學生學會解決問題了嗎？」</p>
+    <p class="d">從體驗活動到問題解決的歷程評鑑</p>
+    <span class="go">看改進前後與規準 →</span>
+   </a>
+   <a class="card dom" href="maker.html">
+    <span class="ic" aria-hidden="true">🔧</span>
+    <span class="tag">創課教育</span>
+    <h3>小小創客自動澆水器</h3>
+    <p class="q">「作品會動就好？除錯的過程誰看見了？」</p>
+    <p class="d">實作歷程與除錯能力的規準設計</p>
+    <span class="go">看改進前後與規準 →</span>
+   </a>
+   <a class="card dom" href="aesthetics.html">
+    <span class="ic" aria-hidden="true">🎨</span>
+    <span class="tag">生活美學</span>
+    <h3>校園美感角落改造</h3>
+    <p class="q">「角落布置得很漂亮，是老師的美感還是學生的？」</p>
+    <p class="d">從環境布置到美感判斷力的學習證據</p>
+    <span class="go">看改進前後與規準 →</span>
+   </a>
+  </div>
+ </div>
+</section>
+
+<section class="sec wall" aria-labelledby="h-wall">
+ <div class="wrap">
+  <div class="sec-head"><p class="eyebrow">🌱 全國實踐足跡與校訂課程案例共創庫</p><h2 id="h-wall">台灣教育共好牆</h2>
+   <p>一所學校的經驗，可以成為另一所學校的起點。這裡匯集各地學校採用後的回饋與改進案例。</p></div>
+  <div class="grid3">
+   <article class="card seed"><span class="demo">示範卡片</span><p class="who">🏫 示範種子學校・國小</p>
+    <blockquote>以前課發會花最多時間在整理照片；改用五步走後，大家第一次圍著學生作品討論「這樣算不算達到」。</blockquote>
+    <p class="meta">採用領域：閱讀教育｜用尺改課程</p></article>
+   <article class="card seed"><span class="demo">示範卡片</span><p class="who">🏫 示範種子學校・國小</p>
+    <blockquote>食農課程加入觀察日誌與規準後，學生不再只是等收割，而是每週都在想田裡出了什麼問題。</blockquote>
+    <p class="meta">採用領域：食農教育｜課程評鑑五步走</p></article>
+   <article class="card seed"><span class="demo">示範卡片</span><p class="who">🏫 示範種子學校・國中</p>
+    <blockquote>「評課程、不評老師」這句話讓老師願意拿出自己班上的作品來校準，評鑑會議的氣氛完全不同。</blockquote>
+    <p class="meta">採用領域：創課教育｜SEL 成效檢核</p></article>
+  </div>
+  <p class="note">以上為示範卡片，將於取得各校同意後，持續更新各縣市學校的實踐足跡。</p>
+
+  <div class="cta">
+   <div>
+    <h3>參與共創與採用回報</h3>
+    <ul>
+     <li>歡迎各校課發會與教學團隊回報採用的縣市與心得。</li>
+     <li>投稿「改進前後規準案例」，審核後將標註學校與設計團隊姓名，收錄於共創庫。</li>
+    </ul>
+   </div>
+   <div class="btns">
+    <a class="btn btn-gold" id="feedbackBtn" href="mailto:chancey5818@gmail.com?subject=%E3%80%90%E8%AA%B2%E7%A8%8B%E8%A9%95%E9%91%91%E5%AF%A6%E6%88%B0%E7%B6%B2%E3%80%91%E6%8E%A1%E7%94%A8%E5%9B%9E%E9%A5%8B%E8%88%87%E6%A1%88%E4%BE%8B%E5%85%B1%E5%89%B5%E6%8A%95%E7%A8%BF">✉️ 回報採用／投稿案例</a>
+   </div>
+  </div>
+ </div>
+</section>
+</main>
+<section class="wrap" aria-label="姊妹站推薦">
+ <div class="promo">
+  <div class="ic" aria-hidden="true">🌱</div>
+  <div class="tx"><h3>觀摩完整校訂課程案例：《金錢的秘密基地》理財素養闖關網</h3>
+   <p>國小版、國中版與家長版理財闖關，附教師手冊，看一套校訂課程從設計、評量到成果的完整樣貌。</p></div>
+  <a class="btn btn-sage" href="https://chancey58-spec.github.io/money-garden/">前往《金錢的秘密基地》 →</a>
+ </div>
+</section>
+<footer>
+ <div class="wrap">
+  <p>設計者：<a href="https://chancey58-spec.github.io/">陳靜姿校長</a>製作｜授權：CC BY-NC-SA 4.0（姓名標示－非商業性－相同方式分享）｜歡迎指教與研習交流：<a href="mailto:chancey5818@gmail.com">chancey5818@gmail.com</a></p>
+ </div>
+</footer>
+<script>
+/* © 陳靜姿校長原創教育資源｜CC BY-NC-SA 4.0｜CHANCEY-EDU-EVAL-2026-ORIGINAL
+   防整頁隨意複製：攔截右鍵選單與 Ctrl+A／Ctrl+C／Ctrl+U，輸入框與 .allow-copy 區塊不受限 */
+(function(){
+  var MSG='© 陳靜姿校長原創教育資源（CC BY-NC-SA 4.0）｜歡迎學校公益採用，請勿整頁複製或商業轉載';
+  var t, timer;
+  function toast(){
+    if(!t){t=document.createElement('div');t.className='toast';t.setAttribute('role','status');t.setAttribute('aria-live','polite');document.body.appendChild(t);}
+    t.textContent=MSG; t.classList.add('show');
+    clearTimeout(timer); timer=setTimeout(function(){t.classList.remove('show');},3200);
+  }
+  function editable(el){
+    return el && el.closest && el.closest('input,textarea,select,[contenteditable="true"]');
+  }
+  function inAllow(node){
+    if(!node) return false;
+    var el=node.nodeType===1?node:node.parentElement;
+    return !!(el && el.closest && el.closest('.allow-copy'));
+  }
+  function selectionAllowed(){
+    var s=window.getSelection&&window.getSelection();
+    if(!s||s.isCollapsed) return false;
+    return inAllow(s.anchorNode)&&inAllow(s.focusNode);
+  }
+  document.addEventListener('contextmenu',function(e){
+    if(editable(e.target)||inAllow(e.target)) return;
+    e.preventDefault(); toast();
+  });
+  document.addEventListener('keydown',function(e){
+    if(!(e.ctrlKey||e.metaKey)) return;
+    var k=(e.key||'').toLowerCase();
+    if(k!=='a'&&k!=='c'&&k!=='u') return;
+    if(editable(e.target)) return;
+    if(k==='c'&&selectionAllowed()) return;
+    e.preventDefault(); toast();
+  });
+  document.addEventListener('copy',function(e){
+    if(editable(e.target)||selectionAllowed()) return;
+    e.preventDefault(); toast();
+  });
+})();
+
+/* ================= 共創庫回饋連結（可替換） =================
+   日後改用 Google 表單時，只要把下面這一行的網址換成表單連結即可，
+   例如：const FEEDBACK_FORM_URL = "https://forms.gle/xxxxxxxx";
+   按鈕會自動改連到新網址（HTML 中的 href 只是 JavaScript 失效時的備援）。 */
+const FEEDBACK_FORM_URL = "mailto:chancey5818@gmail.com?subject=【課程評鑑實戰網】採用回饋與案例共創投稿";
+(function(){
+  var b=document.getElementById('feedbackBtn');
+  if(!b) return;
+  b.href=FEEDBACK_FORM_URL;
+  if(/^https?:/i.test(FEEDBACK_FORM_URL)){b.target='_blank';b.rel='noopener';}
+})();
+</script>
+<!--
+  [數位指紋 END] 本頁為陳靜姿校長原創教育資源
+  源頭：https://chancey58-spec.github.io/training/guide.html
+  授權：CC BY-NC-SA 4.0｜Fingerprint: CHANCEY-EDU-EVAL-2026-ORIGINAL
+-->
+</body>
+</html>
